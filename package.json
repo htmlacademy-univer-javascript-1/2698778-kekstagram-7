@@ -5,10 +5,10 @@
   "description": "Личный проект «Кекстаграм» от HTML Academy",
   "repository": {
     "type": "git",
-    "url": "git@github.com:htmlacademy-univer-javascript-1/2698778-kekstagram-7.git"
+    "url": "git@github.com:htmlacademy-univer-javascript-1/2698702-kekstagram-7.git"
   },
   "bugs": {
-    "url": "https://github.com/htmlacademy-univer-javascript-1/2698778-kekstagram-7/issues"
+    "url": "https://github.com/htmlacademy-univer-javascript-1/2698702-kekstagram-7/issues"
   },
   "devDependencies": {
     "browser-sync": "2.27.10",
@@ -16,7 +16,9 @@
     "eslint-config-htmlacademy": "5.1.2"
   },
   "license": "MIT",
-  "dependencies": {},
+  "dependencies": {
+    "nouislider": "^15.8.1"
+  },
   "scripts": {
     "start": "browser-sync start --server --no-ui --files \"js/**/*.js\"",
     "lint": "eslint js/"
