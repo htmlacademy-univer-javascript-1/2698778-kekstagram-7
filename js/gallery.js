@@ -1,3 +1,4 @@
+import { getData } from './api.js';
 import { openBigPicture } from './big-picture.js';
 
 const pictureContainer = document.querySelector('.pictures');
@@ -33,5 +34,23 @@ const renderPictures = (photos) => {
   pictureContainer.append(fragment);
 };
 
+const clearPictures = () => {
+  const pictures = pictureContainer.querySelectorAll('.picture');
+  pictures.forEach((picture) => picture.remove());
+};
 
-export { renderPictures };
+const initGallery = () => {
+  getData()
+    .then((photos) => {
+      renderPictures(photos);
+    })
+    .catch(() => {
+      const errorMessage = document.createElement('p');
+      errorMessage.textContent = 'Не удалось загрузить фотографии. Попробуйте обновить страницу.';
+      errorMessage.classList.add('data-error');
+
+      document.querySelector('.pictures').before(errorMessage);
+    });
+};
+
+export { renderPictures, clearPictures, initGallery };

@@ -1,5 +1,4 @@
-import { photos } from './data.js';
-import { renderPictures } from './gallery.js';
+import { initGallery } from './gallery.js';
 import './form.js';
 
-renderPictures(photos);
+initGallery();
