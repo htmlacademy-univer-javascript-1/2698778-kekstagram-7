@@ -5,10 +5,10 @@
   "description": "Личный проект «Кекстаграм» от HTML Academy",
   "repository": {
     "type": "git",
-    "url": "git@github.com:htmlacademy-univer-javascript-1/2698702-kekstagram-7.git"
+    "url": "git@github.com:htmlacademy-univer-javascript-1/2698778-kekstagram-7.git"
   },
   "bugs": {
-    "url": "https://github.com/htmlacademy-univer-javascript-1/2698702-kekstagram-7/issues"
+    "url": "https://github.com/htmlacademy-univer-javascript-1/2698778-kekstagram-7/issues"
   },
   "devDependencies": {
     "browser-sync": "2.27.10",
