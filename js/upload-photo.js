@@ -1,37 +1,37 @@
-const FILE_TYPES = ['jpg', 'jpeg', 'png'];
+const DEFAULT_SCALE = 100;
+const MIN_SCALE = 25;
+const MAX_SCALE = 100;
+const SCALE_STEP = 25;
 
 const uploadForm = document.querySelector('.img-upload__form');
-const uploadInput = uploadForm.querySelector('.img-upload__input');
+const scaleValue = uploadForm.querySelector('.scale__control--value');
+const scaleSmallerButton = uploadForm.querySelector('.scale__control--smaller');
+const scaleBiggerButton = uploadForm.querySelector('.scale__control--bigger');
 const previewImage = uploadForm.querySelector('.img-upload__preview img');
-const effectsPreviews = uploadForm.querySelectorAll('.effects__preview');
 
-let previewUrl = null;
+let currentScale = DEFAULT_SCALE;
 
-const onUploadInputChange = () => {
-  const file = uploadInput.files[0];
-
-  if (!file) {
-    return;
-  }
-
-  const fileName = file.name.toLowerCase();
-  const matches = FILE_TYPES.some((type) => fileName.endsWith(type));
-
-  if (!matches) {
-    return;
-  }
-
-  if (previewUrl) {
-    URL.revokeObjectURL(previewUrl);
-  }
-
-  previewUrl = URL.createObjectURL(file);
-
-  previewImage.src = previewUrl;
-
-  effectsPreviews.forEach((effectPreview) => {
-    effectPreview.style.backgroundImage = `url("${previewUrl}")`;
-  });
+const updateScale = () => {
+  scaleValue.value = `${currentScale}%`;
+  previewImage.style.transform = `scale(${currentScale / 100})`;
 };
 
-uploadInput.addEventListener('change', onUploadInputChange);
+const onScaleSmallerButtonClick = () => {
+  currentScale = Math.max(currentScale - SCALE_STEP, MIN_SCALE);
+  updateScale();
+};
+
+const onScaleBiggerButtonClick = () => {
+  currentScale = Math.min(currentScale + SCALE_STEP, MAX_SCALE);
+  updateScale();
+};
+
+const resetScale = () => {
+  currentScale = DEFAULT_SCALE;
+  updateScale();
+};
+
+scaleSmallerButton.addEventListener('click', onScaleSmallerButtonClick);
+scaleBiggerButton.addEventListener('click', onScaleBiggerButtonClick);
+
+export { resetScale };

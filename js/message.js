@@ -4,11 +4,16 @@ const successTemplate = document.querySelector('#success').content;
 const errorTemplate = document.querySelector('#error').content;
 
 let activeMessage = null;
+let onDocumentKeydown;
+
+const isMessageOpen = () => activeMessage !== null;
 
 const closeMessage = () => {
   if (activeMessage) {
     activeMessage.remove();
     activeMessage = null;
+    document.removeEventListener('keydown', onDocumentKeydown);
+    onDocumentKeydown = null;
   }
 };
 
@@ -17,13 +22,6 @@ const onMessageClick = (evt) => {
     evt.target === activeMessage ||
     evt.target.matches('.success__button, .error__button')
   ) {
-    closeMessage();
-  }
-};
-
-const onDocumentKeydown = (evt) => {
-  if (isEscapeKey(evt)) {
-    evt.preventDefault();
     closeMessage();
   }
 };
@@ -37,10 +35,16 @@ const showMessage = (template) => {
   activeMessage.addEventListener('click', onMessageClick);
   document.body.append(activeMessage);
 
+  onDocumentKeydown = (evt) => {
+    if (isEscapeKey(evt)) {
+      evt.preventDefault();
+      closeMessage();
+    }
+  };
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
 const showSuccessMessage = () => showMessage(successTemplate);
 const showErrorMessage = () => showMessage(errorTemplate);
 
-export { showSuccessMessage, showErrorMessage, closeMessage };
+export { showSuccessMessage, showErrorMessage, isMessageOpen };
