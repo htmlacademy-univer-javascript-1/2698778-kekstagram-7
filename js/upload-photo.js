@@ -1,37 +1,52 @@
-const DEFAULT_SCALE = 100;
-const MIN_SCALE = 25;
-const MAX_SCALE = 100;
-const SCALE_STEP = 25;
+const FILE_TYPES = ['jpg', 'jpeg', 'png'];
 
 const uploadForm = document.querySelector('.img-upload__form');
-const scaleValue = uploadForm.querySelector('.scale__control--value');
-const scaleSmallerButton = uploadForm.querySelector('.scale__control--smaller');
-const scaleBiggerButton = uploadForm.querySelector('.scale__control--bigger');
+const uploadInput = uploadForm.querySelector('.img-upload__input');
 const previewImage = uploadForm.querySelector('.img-upload__preview img');
+const effectsPreviews = uploadForm.querySelectorAll('.effects__preview');
 
-let currentScale = DEFAULT_SCALE;
+const defaultPreviewImage = previewImage.src;
 
-const updateScale = () => {
-  scaleValue.value = `${currentScale}%`;
-  previewImage.style.transform = `scale(${currentScale / 100})`;
+let previewUrl = null;
+
+const updatePreview = () => {
+  const file = uploadInput.files[0];
+
+  if (!file) {
+    return;
+  }
+
+  const fileName = file.name.toLowerCase();
+  const matches = FILE_TYPES.some((type) => fileName.endsWith(type));
+
+  if (!matches) {
+    return;
+  }
+
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+  }
+
+  previewUrl = URL.createObjectURL(file);
+
+  previewImage.src = previewUrl;
+
+  effectsPreviews.forEach((effectPreview) => {
+    effectPreview.style.backgroundImage = `url("${previewUrl}")`;
+  });
 };
 
-const onScaleSmallerButtonClick = () => {
-  currentScale = Math.max(currentScale - SCALE_STEP, MIN_SCALE);
-  updateScale();
+const resetPreview = () => {
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  previewImage.src = defaultPreviewImage;
+
+  effectsPreviews.forEach((effectPreview) => {
+    effectPreview.style.removeProperty('background-image');
+  });
 };
 
-const onScaleBiggerButtonClick = () => {
-  currentScale = Math.min(currentScale + SCALE_STEP, MAX_SCALE);
-  updateScale();
-};
-
-const resetScale = () => {
-  currentScale = DEFAULT_SCALE;
-  updateScale();
-};
-
-scaleSmallerButton.addEventListener('click', onScaleSmallerButtonClick);
-scaleBiggerButton.addEventListener('click', onScaleBiggerButtonClick);
-
-export { resetScale };
+export { updatePreview, resetPreview };

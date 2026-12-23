@@ -2,6 +2,7 @@ import { isEscapeKey } from './util.js';
 import { resetScale } from './scale.js';
 import { resetEffects } from './effects.js';
 import { sendData } from './api.js';
+import { updatePreview, resetPreview } from './upload-photo.js';
 import { showSuccessMessage, showErrorMessage, isMessageOpen } from './message.js';
 
 const MAX_HASHTAGS = 5;
@@ -75,12 +76,15 @@ const closeUploadForm = () => {
 
   resetScale();
   resetEffects();
+  resetPreview();
 
   document.removeEventListener('keydown', onDocumentKeydown);
   onDocumentKeydown = null;
 };
 
 const onUploadInputChange = () => {
+  updatePreview();
+
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
 

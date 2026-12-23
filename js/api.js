@@ -1,7 +1,7 @@
-const SERVER_URL = 'https://29.javascript.htmlacademy.pro/kekstagram';
+const SERVER_URL = 'https://32.javascript.htmlacademy.pro/kekstagram/';
 
 const getData = async () => {
-  const response = await fetch(`${SERVER_URL}/data`);
+  const response = await fetch(`${SERVER_URL}data`);
 
   if (!response.ok) {
     throw new Error('Не удалось загрузить фотографии');
