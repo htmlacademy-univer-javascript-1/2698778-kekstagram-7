@@ -93,6 +93,7 @@ const openBigPicture = (photo) => {
   bigPictureCloseButton.addEventListener('click', onCloseButtonClick);
   onDocumentKeydown = (evt) => {
     if (isEscapeKey(evt) && !bigPicture.classList.contains('hidden')) {
+      evt.preventDefault();
       onCloseButtonClick();
     }
   };

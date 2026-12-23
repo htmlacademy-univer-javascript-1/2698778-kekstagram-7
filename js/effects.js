@@ -8,8 +8,6 @@ const effectSliderValue = uploadForm.querySelector('.effect-level__slider');
 const imgPreview = uploadForm.querySelector('.img-upload__preview img');
 const noneEffect = uploadForm.querySelector('#effect-none');
 
-let activeEffect = DEFAULT_EFFECT;
-
 const effectSettings = {
   none: {
     min: 0,
@@ -51,10 +49,12 @@ const effectSettings = {
   }
 };
 
+let activeEffect = DEFAULT_EFFECT;
+
 noUiSlider.create(effectSliderValue, {
-  range: { min: 0, max: 100 },
-  start: 100,
-  step: 1,
+  range: { min: effectSettings.none.min, max: effectSettings.none.max },
+  start: effectSettings.none.max,
+  step: effectSettings.none.step,
   connect: 'lower',
 });
 
