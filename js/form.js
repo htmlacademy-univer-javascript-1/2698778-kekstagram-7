@@ -2,11 +2,13 @@ import { isEscapeKey } from './util.js';
 import { resetScale } from './scale.js';
 import { resetEffects } from './effects.js';
 import { sendData } from './api.js';
-import { showSuccessMessage, showErrorMessage } from './message.js';
+import { updatePreview, resetPreview } from './upload-photo.js';
+import { showSuccessMessage, showErrorMessage, isMessageOpen } from './message.js';
 
 const MAX_HASHTAGS = 5;
 const MAX_HASHTAG_LENGTH = 20;
 const MAX_COMMENT_LENGTH = 140;
+const HASHTAG_REGEXP = new RegExp(`^#[a-zа-яё0-9]{1,${MAX_HASHTAG_LENGTH - 1}}$`, 'i');
 
 const uploadForm = document.querySelector('.img-upload__form');
 const uploadInput = uploadForm.querySelector('.img-upload__input');
@@ -30,7 +32,7 @@ const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 const validateHashtagsCount = (value) => getHashtags(value).length <= MAX_HASHTAGS;
 
 const validateHashtagsFormat = (value) => getHashtags(value).every((hashtag) =>
-  new RegExp(`^#[a-zа-яё0-9]{1,${MAX_HASHTAG_LENGTH - 1}}$`, 'i').test(hashtag)
+  HASHTAG_REGEXP.test(hashtag)
 );
 
 const validateHashtagsUnique = (value) => {
@@ -63,6 +65,8 @@ pristine.addValidator(
   'Максимальная длина комментария 140 символов'
 );
 
+let onDocumentKeydown;
+
 const closeUploadForm = () => {
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
@@ -72,33 +76,39 @@ const closeUploadForm = () => {
 
   resetScale();
   resetEffects();
+  resetPreview();
+
+  document.removeEventListener('keydown', onDocumentKeydown);
+  onDocumentKeydown = null;
 };
 
 const onUploadInputChange = () => {
+  updatePreview();
+
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
 
   resetScale();
   resetEffects();
+
+  onDocumentKeydown = (evt) => {
+    if (!isEscapeKey(evt) || isMessageOpen()) {
+      return;
+    }
+
+    if (
+      document.activeElement !== hashtagField &&
+      document.activeElement !== commentField
+    ) {
+      closeUploadForm();
+    }
+  };
+  document.addEventListener('keydown', onDocumentKeydown);
 };
 
 const onUploadCancelClick = (evt) => {
   evt.preventDefault();
   closeUploadForm();
-};
-
-const onDocumentKeydown = (evt) => {
-  if (!isEscapeKey(evt)) {
-    return;
-  }
-
-  if (
-    !uploadOverlay.classList.contains('hidden') &&
-    document.activeElement !== hashtagField &&
-    document.activeElement !== commentField
-  ) {
-    closeUploadForm();
-  }
 };
 
 const onUploadFormSubmit = (evt) => {
@@ -125,5 +135,4 @@ const onUploadFormSubmit = (evt) => {
 
 uploadInput.addEventListener('change', onUploadInputChange);
 uploadCancel.addEventListener('click', onUploadCancelClick);
-document.addEventListener('keydown', onDocumentKeydown);
 uploadForm.addEventListener('submit', onUploadFormSubmit);

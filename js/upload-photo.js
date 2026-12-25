@@ -5,9 +5,11 @@ const uploadInput = uploadForm.querySelector('.img-upload__input');
 const previewImage = uploadForm.querySelector('.img-upload__preview img');
 const effectsPreviews = uploadForm.querySelectorAll('.effects__preview');
 
+const defaultPreviewImage = previewImage.src;
+
 let previewUrl = null;
 
-const onUploadInputChange = () => {
+const updatePreview = () => {
   const file = uploadInput.files[0];
 
   if (!file) {
@@ -34,4 +36,17 @@ const onUploadInputChange = () => {
   });
 };
 
-uploadInput.addEventListener('change', onUploadInputChange);
+const resetPreview = () => {
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  previewImage.src = defaultPreviewImage;
+
+  effectsPreviews.forEach((effectPreview) => {
+    effectPreview.style.removeProperty('background-image');
+  });
+};
+
+export { updatePreview, resetPreview };
